@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QR Corner Overlay - Professional QR Merger</title>
+    <meta name="description" content="Professional tool to overlay QR codes onto images. Precise positioning, background removal, and high-quality export.">
+    <meta name="keywords" content="QR code, image overlay, watermark, merge images, online tool, professional">
+    <meta property="og:title" content="QR Corner Overlay">
+    <meta property="og:description" content="Professional tool to overlay QR codes onto images.">
+    <meta name="twitter:title" content="QR Corner Overlay">
+    <meta name="twitter:description" content="Professional tool to overlay QR codes onto images.">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <script>
+      // Save Chart class to window to avoid conflicts
+      window.ChartJS = window.Chart;
+    </script>
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #0f172a; /* Slate 900 */
+            --primary-hover: #1e293b; /* Slate 800 */
+            --accent-color: #4f46e5; /* Indigo 600 */
+            --bg-canvas: #f1f5f9; /* Slate 100 */
+            --bg-panel: #ffffff;
+            --bg-element: #f8fafc; /* Slate 50 */
+            --border-color: #e2e8f0;
+            --text-main: #0f172a;
+            --text-secondary: #64748b;
+            --shadow-color: rgb(0 0 0 / 0.1);
+        }
+        
+        .dark {
+            --primary-color: #6366f1; /* Indigo 500 */
+            --primary-hover: #818cf8; /* Indigo 400 */
+            --accent-color: #818cf8; /* Indigo 400 */
+            --bg-canvas: #020617; /* Slate 950 */
+            --bg-panel: #0f172a; /* Slate 900 */
+            --bg-element: #1e293b; /* Slate 800 */
+            --border-color: #1e293b; /* Slate 800 */
+            --text-main: #f8fafc; /* Slate 50 */
+            --text-secondary: #94a3b8; /* Slate 400 */
+            --shadow-color: rgb(0 0 0 / 0.5);
+        }
+    }
+
+    @layer base {
+        body {
+            @apply bg-[var(--bg-panel)] text-[var(--text-main)] antialiased font-sans overflow-hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            @apply font-semibold tracking-tight;
+        }
+        
+        /* Custom Scrollbar for Sidebar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    }
+
+    @layer components {
+        .btn {
+            @apply inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98];
+        }
+        .btn-primary {
+            @apply bg-[var(--primary-color)] text-white hover:bg-[var(--primary-hover)] focus:ring-[var(--primary-color)] shadow-sm;
+        }
+        .btn-accent {
+            @apply bg-[var(--accent-color)] text-white hover:bg-indigo-700 focus:ring-[var(--accent-color)] shadow-sm;
+        }
+        .btn-secondary {
+            @apply bg-white text-[var(--text-main)] border border-gray-300 hover:bg-gray-50 focus:ring-gray-200 shadow-sm;
+        }
+        .btn-ghost {
+            @apply bg-transparent text-[var(--text-secondary)] hover:bg-gray-100 hover:text-[var(--text-main)];
+        }
+        
+        .panel-section {
+            @apply border-b border-[var(--border-color)] p-5 last:border-b-0;
+        }
+        .panel-title {
+            @apply text-sm font-semibold uppercase tracking-wider text-[var(--text-secondary)] mb-4 flex items-center gap-2;
+        }
+        
+        .input-label {
+            @apply block text-xs font-medium text-[var(--text-secondary)] mb-1.5 uppercase tracking-wide;
+        }
+        
+        .custom-range {
+            @apply w-full h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[var(--primary-color)];
+        }
+    }
+    </style>
+
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/ImageUploader.js"></script>
+    <script type="text/babel" src="components/Controls.js"></script>
+    <script type="text/babel" src="components/CanvasPreview.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
